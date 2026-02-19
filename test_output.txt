@@ -1,0 +1,2 @@
+api_base: https://stepcast-router-prod-common.stepfun-inc.com/v1
+api_key: iL0tG09ZbyQEaCa8jBLtZqE5nMkvfqv319-MeP0HB4o

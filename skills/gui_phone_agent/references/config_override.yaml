@@ -1,0 +1,19 @@
+# Optional configuration overrides for gui_phone_agent skill.
+# These values are injected as environment variables when launching the MCP server.
+
+# API keys for LLM providers (required for agent to function)
+api_keys:
+  # Use environment variables with fallbacks to alternative tokens
+  stepcloud: "${STEPCLOUD_API_KEY:-${STEPCLOUD_PROD_AUTH_TOKEN}}"
+  stepfun: "${STEPFUN_API_KEY}"
+  models_proxy: "${MODELS_PROXY_API_KEY:-${STEPCAST_AUTH_TOKEN}}"
+
+# Agent configuration overrides (passed to agent_loop_main)
+agent_loop_config:
+  model_config:
+    model_provider: "models_proxy" # Use stepfun provider (uses STEPFUN_API_KEY)
+    # model_name can be overridden if needed
+  max_steps: 40 # Increase for complex tasks like finding a chat and sending a message
+
+# Optional device selection
+# device_id: "auto"
